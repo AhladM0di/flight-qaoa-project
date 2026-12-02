@@ -1,0 +1,16 @@
+{
+  "total_assignments": 64,
+  "feasible_assignments": 20,
+  "total_edge_weight": 24,
+  "optimal_cut": 18,
+  "residual_conflict": 6,
+  "optimal_assignments": [
+    "001110",
+    "010101",
+    "011100",
+    "100011",
+    "101010",
+    "110001"
+  ],
+  "enumeration_seconds": 8.525000885128975e-05
+}
