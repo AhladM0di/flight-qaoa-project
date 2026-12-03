@@ -1,0 +1,10 @@
+penalty,ground_energy,ground_states,all_ground_states_feasible,best_infeasible_energy,worst_feasible_energy,all_feasible_below_all_infeasible
+0,-18.0,6,True,-16.0,-6.0,False
+0.5,-18.0,6,True,-15.5,-6.0,False
+1,-18.0,6,True,-15.0,-6.0,False
+3,-18.0,6,True,-13.0,-6.0,False
+5,-18.0,6,True,-11.0,-6.0,False
+10,-18.0,6,True,-6.0,-6.0,False
+11,-18.0,6,True,-5.0,-6.0,True
+24,-18.0,6,True,8.0,-6.0,True
+25,-18.0,6,True,9.0,-6.0,True

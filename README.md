@@ -1,6 +1,6 @@
 # Flight departure scheduling with QAOA
 
-**Current milestone: Parts A and B complete.** QUBO and quantum experiments are intentionally deferred until the classical results are reviewed.
+**Current milestone: Parts A–C complete.** The QUBO and Qiskit Ising encoding are validated. No QAOA experiment has been run yet.
 
 Main artifact: `flight_scheduling_qaoa.ipynb` (executed teaching notebook).
 
@@ -30,6 +30,7 @@ python -m ipykernel install --user --name aeroq-flight-qaoa --display-name 'Pyth
 ```bash
 python -m unittest discover -s tests -v
 MPLBACKEND=Agg python -m src.classical
+python -m src.qubo
 python -m nbconvert --execute --to notebook --inplace flight_scheduling_qaoa.ipynb
 ```
 
@@ -49,10 +50,12 @@ All bitstrings use flight order x0,...,x5, not Qiskit's displayed high-to-low qu
 ## Files
 
 - `src/classical.py`: fixed data, explained edge construction, enumeration, figures and exports.
-- `tests/test_classical.py`: six tests, including exhaustive scoring checks and independently calculated optimum.
+- `tests/test_classical.py` and `tests/test_qubo.py`: 14 tests covering classical scores, QUBO/Ising equivalence, bit ordering, offsets and penalty behavior.
+- `src/qubo.py`: direct QUBO energy, upper-triangular matrix, Qiskit Hamiltonian and exhaustive validation.
+- `notebook_part_c.py`: derivations and executable Part C teaching cells.
 - `results/`: all 64 assignments, dataset, edge reasons, computed summary, figures, and validation log.
 - `environment.yml`, `requirements.txt`, `requirements-lock.txt`: environment setup.
-- `report.md`, `presentation_outline.md`: clearly marked stage-1 drafts.
+- `report.md`, `presentation_outline.md`: clearly marked work-in-progress drafts.
 
 ## Limits and reference
 
@@ -63,3 +66,11 @@ Corridor/team weights are fictional teaching preferences, not real airport separ
 ## AI assistance
 
 OpenAI Codex assisted with code generation, testing, mathematical explanations, and draft documentation. The student should review and understand these materials before submission.
+
+## Part C results
+
+At penalty 25, the QUBO constant is 225 and the Ising identity offset is 25.5. Direct QUBO, matrix QUBO and Qiskit Hamiltonian energies agree on all 64 assignments with maximum observed absolute error 0. The full ground energy is -18 with the same six feasible optimal assignments as the classical baseline.
+
+`results/energy_validation.csv` records every comparison; `qubo_matrix.csv` stores upper-triangular Q; `qubo_summary.json` records offsets and Pauli coefficients; `penalty_sweep.csv` records the tested penalties.
+
+This symmetric graph already has feasible ground states at zero penalty. The stronger property that every feasible assignment beats every infeasible one requires lambda > 10 for this instance. Lambda > 24 is a conservative graph-independent sufficient bound based on total weight. We retain 25 for the initial encoding; it is not claimed to be best for QAOA optimization. A separate star-graph test demonstrates an instance that needs a positive penalty.

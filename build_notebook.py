@@ -109,6 +109,10 @@ md('''## What to understand before the next stage
 4. Multiple bitstrings can be equally optimal, including complementary assignments.
 
 **Remaining:** QUBO penalty selection, Ising derivation and all-bitstring energy verification, QAOA at depths 1 and 2, measured comparisons, and the final report and presentation. This notebook intentionally stops after Parts A and B.''')]
+from notebook_part_c import cells as part_c_cells
+nb.cells[-1].source = nb.cells[-1].source.split('**Remaining:**')[0] + 'Continue to Part C below for the energy encoding.'
+nb.cells.extend(part_c_cells())
+nb.cells[0].source = nb.cells[0].source.replace('## Stage 1: dataset and exact classical baseline (Parts A and B)', '## Parts A–C: classical baseline, QUBO, and Ising encoding')
 nb.metadata = {'kernelspec': {'display_name': 'Python (aeroq-flight-qaoa)', 'language': 'python', 'name': 'aeroq-flight-qaoa'}, 'language_info': {'name': 'python', 'version': '3.11'}}
 nbf.validate(nb)
 nbf.write(nb, Path(__file__).parent/'flight_scheduling_qaoa.ipynb')

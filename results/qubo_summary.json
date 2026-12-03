@@ -1,0 +1,78 @@
+{
+  "penalty": 25.0,
+  "qubo_constant": 225.0,
+  "ising_offset": 25.5,
+  "assignments_checked": 64,
+  "max_absolute_error": 0.0,
+  "ground_energy": -18.0,
+  "ground_states": [
+    "001110",
+    "010101",
+    "011100",
+    "100011",
+    "101010",
+    "110001"
+  ],
+  "pauli_terms": [
+    {
+      "label": "IIIIZZ",
+      "coefficient": 14.0
+    },
+    {
+      "label": "IIIZIZ",
+      "coefficient": 14.0
+    },
+    {
+      "label": "IIZIIZ",
+      "coefficient": 13.5
+    },
+    {
+      "label": "IZIIIZ",
+      "coefficient": 12.5
+    },
+    {
+      "label": "ZIIIIZ",
+      "coefficient": 12.5
+    },
+    {
+      "label": "IIIZZI",
+      "coefficient": 14.0
+    },
+    {
+      "label": "IIZIZI",
+      "coefficient": 12.5
+    },
+    {
+      "label": "IZIIZI",
+      "coefficient": 13.5
+    },
+    {
+      "label": "ZIIIZI",
+      "coefficient": 12.5
+    },
+    {
+      "label": "IIZZII",
+      "coefficient": 12.5
+    },
+    {
+      "label": "IZIZII",
+      "coefficient": 12.5
+    },
+    {
+      "label": "ZIIZII",
+      "coefficient": 13.5
+    },
+    {
+      "label": "IZZIII",
+      "coefficient": 14.0
+    },
+    {
+      "label": "ZIZIII",
+      "coefficient": 14.0
+    },
+    {
+      "label": "ZZIIII",
+      "coefficient": 14.0
+    }
+  ]
+}
