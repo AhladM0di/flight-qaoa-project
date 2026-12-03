@@ -1,0 +1,146 @@
+{
+  "expected_energy": -12.867428552023354,
+  "most_probable_bitstring": "001110",
+  "most_probable_probability": 0.05684141114797896,
+  "equally_most_probable_bitstrings": [
+    "011100",
+    "101010",
+    "001110",
+    "110001",
+    "010101",
+    "100011"
+  ],
+  "most_probable_feasible": true,
+  "most_probable_cut": 18,
+  "best_feasible_sampled_bitstring": "011100",
+  "best_feasible_sampled_cut": 18,
+  "sampled_approximation_ratio": 1.0,
+  "exact_feasible_probability": 0.9520203722740024,
+  "sampled_feasible_fraction": 0.944580078125,
+  "exact_optimal_probability": 0.34104846688787377,
+  "sampled_optimal_fraction": 0.3232421875,
+  "sampled_mean_energy": -12.79931640625,
+  "shots": 4096,
+  "best_sampled_allocation": {
+    "window_0": [
+      "AQ101",
+      "AQ105",
+      "AQ106"
+    ],
+    "window_1": [
+      "AQ102",
+      "AQ103",
+      "AQ104"
+    ]
+  },
+  "p": 2,
+  "penalty": 25.0,
+  "initialization_seed": 4136,
+  "sampling_seed": 14136,
+  "restarts": 4,
+  "max_evaluations_per_restart": 500,
+  "gamma_scale": 14.0,
+  "gamma": [
+    0.14917224334330464,
+    0.14448865178695575
+  ],
+  "beta": [
+    1.0146881882472953,
+    0.7148703928636744
+  ],
+  "selected_restart": 3,
+  "optimizer_success": true,
+  "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+  "optimizer_runs": [
+    {
+      "restart": 0,
+      "initial_scaled_parameters": [
+        2.4128489761419094,
+        2.8491516513974586,
+        1.2740372854213182,
+        1.0701861461744215
+      ],
+      "scaled_parameters": [
+        2.457033380263977,
+        3.3368602366315208,
+        1.3921529129319126,
+        0.889885716546359
+      ],
+      "expected_energy": -6.173919999985406,
+      "success": true,
+      "message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "nfev": 360
+    },
+    {
+      "restart": 1,
+      "initial_scaled_parameters": [
+        0.338010432115983,
+        3.0031104656128447,
+        1.3657738264940238,
+        2.4172069025985254
+      ],
+      "scaled_parameters": [
+        0.20065669643741468,
+        3.9880357436075027,
+        1.3154990072785209,
+        3.0020196070480685
+      ],
+      "expected_energy": -11.430458466235892,
+      "success": true,
+      "message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "nfev": 391
+    },
+    {
+      "restart": 2,
+      "initial_scaled_parameters": [
+        1.1701633029273306,
+        2.3707936547994106,
+        2.1017765175292396,
+        2.4395110698767843
+      ],
+      "scaled_parameters": [
+        1.4521137439315155,
+        2.563749139926212,
+        2.8916292122360097,
+        2.997374419390586
+      ],
+      "expected_energy": -10.994922349466986,
+      "success": false,
+      "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times.",
+      "nfev": 500
+    },
+    {
+      "restart": 3,
+      "initial_scaled_parameters": [
+        1.7093065317706966,
+        1.5977633787384442,
+        0.9221832639424097,
+        0.9571909826793744
+      ],
+      "scaled_parameters": [
+        2.088411406806265,
+        2.0228411250173806,
+        1.0146881882472953,
+        0.7148703928636744
+      ],
+      "expected_energy": -12.867428552023354,
+      "success": true,
+      "message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "nfev": 321
+    }
+  ],
+  "total_objective_evaluations": 1572,
+  "optimizer_wall_seconds": 1.840509583009407,
+  "objective_circuit_build_seconds": 0.49312015395844355,
+  "objective_statevector_seconds": 0.838284079276491,
+  "objective_expectation_seconds": 0.0069272282416932285,
+  "optimizer_overhead_seconds": 0.5021781215327792,
+  "final_state_build_and_simulation_seconds": 0.0008475419890601188,
+  "sampling_seconds": 0.0019849589734803885,
+  "total_experiment_seconds": 1.8450735419755802,
+  "versions": {
+    "qiskit": "2.6.2",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  }
+}

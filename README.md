@@ -1,6 +1,6 @@
 # Flight departure scheduling with QAOA
 
-**Current milestone: Parts A–C complete.** The QUBO and Qiskit Ising encoding are validated. No QAOA experiment has been run yet.
+**Current milestone: Parts A–D complete.** The classical baseline, QUBO/Ising encoding, and noiseless QAOA at depths 1 and 2 are implemented and validated.
 
 Main artifact: `flight_scheduling_qaoa.ipynb` (executed teaching notebook).
 
@@ -31,6 +31,8 @@ python -m ipykernel install --user --name aeroq-flight-qaoa --display-name 'Pyth
 python -m unittest discover -s tests -v
 MPLBACKEND=Agg python -m src.classical
 python -m src.qubo
+python -m src.qaoa --depth 1
+python -m src.qaoa --depth 2
 python -m nbconvert --execute --to notebook --inplace flight_scheduling_qaoa.ipynb
 ```
 
@@ -50,7 +52,7 @@ All bitstrings use flight order x0,...,x5, not Qiskit's displayed high-to-low qu
 ## Files
 
 - `src/classical.py`: fixed data, explained edge construction, enumeration, figures and exports.
-- `tests/test_classical.py` and `tests/test_qubo.py`: 14 tests covering classical scores, QUBO/Ising equivalence, bit ordering, offsets and penalty behavior.
+- `tests/test_classical.py`, `tests/test_qubo.py`, and `tests/test_qaoa.py`: 20 tests covering classical scores, QUBO/Ising equivalence, bit ordering, offsets and penalty behavior.
 - `src/qubo.py`: direct QUBO energy, upper-triangular matrix, Qiskit Hamiltonian and exhaustive validation.
 - `notebook_part_c.py`: derivations and executable Part C teaching cells.
 - `results/`: all 64 assignments, dataset, edge reasons, computed summary, figures, and validation log.
@@ -59,7 +61,7 @@ All bitstrings use flight order x0,...,x5, not Qiskit's displayed high-to-low qu
 
 ## Limits and reference
 
-Corridor/team weights are fictional teaching preferences, not real airport separation regulations. This model omits within-window timing, delays and operational constraints. No quantum experiment or quantum advantage is claimed.
+Corridor/team weights are fictional teaching preferences, not real airport separation regulations. This model omits within-window timing, delays and operational constraints. Experiments use noiseless local statevectors; no hardware run or quantum advantage is claimed.
 
 [NordIQuEst tutorial](https://nordiquest.net/application-library/training-material/qas2024/notebooks/flight_scheduling_optimization_qaoa.html) provides learning context for tail assignment via Exact Cover; our model is balanced weighted Max-Cut.
 
@@ -74,3 +76,20 @@ At penalty 25, the QUBO constant is 225 and the Ising identity offset is 25.5. D
 `results/energy_validation.csv` records every comparison; `qubo_matrix.csv` stores upper-triangular Q; `qubo_summary.json` records offsets and Pauli coefficients; `penalty_sweep.csv` records the tested penalties.
 
 This symmetric graph already has feasible ground states at zero penalty. The stronger property that every feasible assignment beats every infeasible one requires lambda > 10 for this instance. Lambda > 24 is a conservative graph-independent sufficient bound based on total weight. We retain 25 for the initial encoding; it is not claimed to be best for QAOA optimization. A separate star-graph test demonstrates an instance that needs a positive penalty.
+
+## Part D: noiseless QAOA
+
+`src/qaoa.py` builds Hadamard, RZZ cost, and RX mixer layers. COBYLA minimizes exact expected energy with penalty 25. Four starts and at most 500 evaluations per start are used at each depth; scaled gamma parameters improve numerical conditioning. Exact probabilities and 4,096-shot measurement frequencies are recorded separately. Seeds, angles, optimizer status for every start, package versions and separated timings are in `results/qaoa_p*_summary.json`. All 64 probabilities and counts are in the corresponding CSVs. The notebook reruns both experiments and generates figures through `src/qaoa_plots.py`.
+
+| Metric | p=1 | p=2 |
+|---|---:|---:|
+| Expected energy | -3.429724 | -12.867429 |
+| Best feasible sampled cut | 18 | 18 |
+| Exact feasible probability | 67.98% | 95.20% |
+| Exact optimal probability | 13.00% | 34.10% |
+| Sampled feasible fraction | 69.29% | 94.46% |
+| Sampled optimal fraction | 13.21% | 32.32% |
+
+The most-probable p=1 assignments have cut 6, although optimal cut-18 schedules were also sampled. The p=2 modes are the six optimal assignments. Neither expected energy reaches the ground energy -18. These are best-found local optimization results, not certified optimal parameters. Fixed-seed results reproduce in the recorded environment; times and possibly optimizer paths can change across machines and library versions.
+
+Remaining: consolidate the classical/QAOA comparison and final figures, format the 3–5 page report, and perform final clean-environment submission checks.

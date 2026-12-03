@@ -38,3 +38,18 @@ At lambda 25, all 64 comparisons agree exactly (observed error 0, tolerance 1e-1
 An initial test expectation for strict feasible/infeasible ordering at lambda 3 was wrong. Exhaustive values showed the threshold is 10, because the closest invalid schedules have two or four ones (deviation one). The corrected test checks the tie at 10 and strict ordering at 11. No implementation mismatch was found in the Hamiltonian energies.
 
 Notebook source before this update matched the prior committed source; only execution outputs differed. Existing teaching content was retained and Part C appended. No new figures were required for this derivation stage; the penalty table contains computed results. Complete notebook UI rendering has not been visually inspected; execution and output checks are programmatic. QAOA simulation remains unimplemented. No new dependencies were added.
+
+
+# Part D validation — December 3, 2026
+
+- `python -m unittest discover -s tests -v`: 20 tests pass.
+- `python -m src.qaoa --depth 1`: executed after all circuit tests passed.
+- `python -m src.qaoa --depth 2`: executed after p=1 completed successfully.
+- `python build_notebook.py` and `python -m nbconvert --execute --to notebook --inplace flight_scheduling_qaoa.ipynb`: full notebook executes, including fresh runs at both depths.
+- Notebook format validated; all 15 code cells executed with no error outputs.
+- Exported probability CSVs were independently regenerated from saved circuit angles; all 64 probabilities match at each depth. Repeated fixed-seed sampling exactly reproduces the saved counts. Summary metrics recomputed from these distributions agree.
+- The standalone experiments and notebook reruns reproduce the same expected energies (-3.4297238179356775 and -12.867428552023354) within 1e-9. Timing varies as expected.
+- Circuit tests compare independent full-matrix cost/mixer evolution against Qiskit gate output up to global phase, test the identity extra layer, normalization/uniformity, seed reproducibility, no-feasible-sample handling, and angle validation.
+- Probability figures and convergence figure inspected visually; histogram y limits adjusted to keep legends above the plotted outcomes. Full notebook UI rendering remains uninspected; saved outputs and execution are checked programmatically.
+- Every optimizer restart is retained with termination status, including evaluation-budget limits. Both selected runs terminate successfully, which is not a proof of optimality.
+- No additional dependencies, noise models, or hardware access. Comparison consolidation, final report pagination and clean-environment checks remain.

@@ -1,0 +1,124 @@
+{
+  "expected_energy": -3.4297238179356775,
+  "most_probable_bitstring": "111000",
+  "most_probable_probability": 0.06826073961894008,
+  "equally_most_probable_bitstrings": [
+    "111000",
+    "000111"
+  ],
+  "most_probable_feasible": true,
+  "most_probable_cut": 6,
+  "best_feasible_sampled_bitstring": "011100",
+  "best_feasible_sampled_cut": 18,
+  "sampled_approximation_ratio": 1.0,
+  "exact_feasible_probability": 0.6798070371024193,
+  "sampled_feasible_fraction": 0.69287109375,
+  "exact_optimal_probability": 0.12998418634548153,
+  "sampled_optimal_fraction": 0.132080078125,
+  "sampled_mean_energy": -4.077880859375,
+  "shots": 4096,
+  "best_sampled_allocation": {
+    "window_0": [
+      "AQ101",
+      "AQ105",
+      "AQ106"
+    ],
+    "window_1": [
+      "AQ102",
+      "AQ103",
+      "AQ104"
+    ]
+  },
+  "p": 1,
+  "penalty": 25.0,
+  "initialization_seed": 4135,
+  "sampling_seed": 14135,
+  "restarts": 4,
+  "max_evaluations_per_restart": 500,
+  "gamma_scale": 14.0,
+  "gamma": [
+    0.10450825508824078
+  ],
+  "beta": [
+    1.3130807284527433
+  ],
+  "selected_restart": 0,
+  "optimizer_success": true,
+  "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+  "optimizer_runs": [
+    {
+      "restart": 0,
+      "initial_scaled_parameters": [
+        0.6261604170930181,
+        1.366960785347852
+      ],
+      "scaled_parameters": [
+        1.463115571235371,
+        1.3130807284527433
+      ],
+      "expected_energy": -3.4297238179356775,
+      "success": true,
+      "message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "nfev": 74
+    },
+    {
+      "restart": 1,
+      "initial_scaled_parameters": [
+        0.8045440040566857,
+        1.7370563117035684
+      ],
+      "scaled_parameters": [
+        0.8274059078898275,
+        2.2691269062822914
+      ],
+      "expected_energy": 24.368281187320058,
+      "success": false,
+      "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times.",
+      "nfev": 500
+    },
+    {
+      "restart": 2,
+      "initial_scaled_parameters": [
+        0.7969190943056365,
+        2.003895278050569
+      ],
+      "scaled_parameters": [
+        0.8270312135812594,
+        2.263244657559204
+      ],
+      "expected_energy": 24.374088300079435,
+      "success": false,
+      "message": "Return from COBYLA because the objective function has been evaluated MAXFUN times.",
+      "nfev": 500
+    },
+    {
+      "restart": 3,
+      "initial_scaled_parameters": [
+        2.829962232911887,
+        1.6893803418168964
+      ],
+      "scaled_parameters": [
+        3.128166544775534,
+        1.865873005903255
+      ],
+      "expected_energy": -3.245043138915494,
+      "success": true,
+      "message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "nfev": 62
+    }
+  ],
+  "total_objective_evaluations": 1136,
+  "optimizer_wall_seconds": 0.9868437919940334,
+  "objective_circuit_build_seconds": 0.2788171516440343,
+  "objective_statevector_seconds": 0.35907709278399125,
+  "objective_expectation_seconds": 0.0050485695246607065,
+  "optimizer_overhead_seconds": 0.3439009780413471,
+  "final_state_build_and_simulation_seconds": 0.000565333990380168,
+  "sampling_seconds": 0.0017860000079963356,
+  "total_experiment_seconds": 0.9909579160157591,
+  "versions": {
+    "qiskit": "2.6.2",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  }
+}
