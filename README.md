@@ -1,104 +1,103 @@
-# Flight departure scheduling with QAOA
+# Flight departure scheduling with noiseless QAOA
 
-**Current milestone: Parts A–F complete.** The model, noiseless QAOA, consolidated comparison and all five requested figure types are implemented. Final report formatting and submission checks remain.
+Completed CS4134 class project: six synthetic flights, two equally sized departure windows, weighted Max-Cut, a verified QUBO/Ising encoding, and noiseless QAOA at depths 1 and 2.
 
-Main artifact: `flight_scheduling_qaoa.ipynb` (executed teaching notebook).
+## Submission files
 
-## Setup
+- **Main artifact:** [executed teaching notebook](flight_scheduling_qaoa.ipynb).
+- **Report:** [five-page PDF](output/pdf/flight_scheduling_report.pdf); editable source: [report.md](report.md).
+- **Presentation:** [six-minute outline, speaker notes and questions](presentation_outline.md).
+- **Evidence:** [comparison](results/comparison.md), [validation record](results/validation.md), and [final verification](results/final_verification.json).
+- **Submission guide:** [SUBMISSION.md](SUBMISSION.md).
 
-A dedicated Conda environment `aeroq-flight-qaoa` was created with Python 3.11.
+The notebook contains the derivations, numerical examples, code, figures, results and professor-style questions. The report includes labelled figures, limitations, references and AI-use disclosure. Only noiseless local simulation was performed; no quantum speedup is claimed.
+
+## Setup from a clean machine
+
+Install Conda first. Clone the repository (GitHub access is required because it is private), then create the environment from the project root:
 
 ```bash
-conda activate aeroq-flight-qaoa
+git clone https://github.com/AhladM0di/flight-qaoa-project.git
 cd flight-qaoa-project
+conda env create -f environment.yml
+conda activate aeroq-flight-qaoa
+python -m pip check
+python -m ipykernel install --user --name aeroq-flight-qaoa \
+  --display-name 'Python (aeroq-flight-qaoa)'
 jupyter lab flight_scheduling_qaoa.ipynb
 ```
 
-Select **Python (aeroq-flight-qaoa)**. To recreate elsewhere, from this project directory:
+Select **Python (aeroq-flight-qaoa)** and **Restart Kernel and Run All Cells**. If the environment already exists, activate it instead of creating it again. For an alternative environment name, use `conda env create -n YOUR_ENV -f environment.yml` and register that environment's kernel.
 
-```bash
-conda env create -f environment.yml
-conda activate aeroq-flight-qaoa
-python -m pip install -r requirements-lock.txt
-python -m ipykernel install --user --name aeroq-flight-qaoa --display-name 'Python (aeroq-flight-qaoa)'
-```
+`environment.yml` installs Python 3.11 and the exact packages in `requirements-lock.txt`. `requirements.txt` gives supported package ranges. The lock was verified on macOS Apple Silicon in a new environment named `aeroq-flight-qaoa-verify`; other platforms have not been tested. Report-generation packages are optional and separate from the experiment dependencies.
 
-`requirements.txt` states supported dependency ranges, including Qiskit 2.x for later stages. `requirements-lock.txt` records the actual installed versions. The dataset is fixed and uses no randomness. Runtime measurements are not deterministic.
+## Run from the terminal
 
-## Run and verify
+From the project root with the environment active:
 
 ```bash
 python -m unittest discover -s tests -v
+python -m nbconvert --execute --to notebook --inplace \
+  flight_scheduling_qaoa.ipynb
+```
+
+The full notebook regenerates experiments and figures. The shipped result records support the comparison integration tests even before rerunning. If results have been removed, first regenerate the module outputs in this order:
+
+```bash
 MPLBACKEND=Agg python -m src.classical
 python -m src.qubo
 python -m src.qaoa --depth 1
 python -m src.qaoa --depth 2
 MPLBACKEND=Agg python -m src.comparison
-python -m nbconvert --execute --to notebook --inplace flight_scheduling_qaoa.ipynb
+python -m unittest discover -s tests -v
 ```
 
-To rebuild notebook source (overwrites saved outputs), run `python build_notebook.py`, then execute it again.
+Module commands regenerate tabular evidence and the classical/comparison figures; the full notebook also regenerates QAOA probability and convergence plots. `python build_notebook.py` rebuilds notebook source and clears its outputs; execute it afterward to restore results.
 
-## Computed classical results
+## Main results
 
-- 6 flights; 9 edges; total conflict weight 24.
-- 64 assignments; 20 meet the 3/3 capacity constraint.
-- Optimal cut 18; residual same-window conflict 6.
-- Six optimal labeled assignments (three partitions up to window swapping).
-- One optimum `001110`: window 0 = AQ101, AQ102, AQ106; window 1 = AQ103, AQ104, AQ105.
-- Each of two weight-3 triangles contributes at most 6, and three weight-2 matching edges at most 6: an independent upper bound of 18 is attained.
+Exact enumeration checks 64 assignments; 20 satisfy capacity. The optimum is 18 out of total conflict weight 24, leaving residual conflict 6. There are six optimal labeled assignments. A triangle argument independently proves the bound.
 
-All bitstrings use flight order x0,...,x5, not Qiskit's displayed high-to-low qubit order.
+| Metric | Exact solver | QAOA p=1 | QAOA p=2 |
+|---|---:|---:|---:|
+| Best feasible cut | 18 | 18 | 18 |
+| Best-solution ratio | 1 | 1 | 1 |
+| Optimized expected energy | N/A | -3.429724 | -12.867429 |
+| Exact feasible probability | N/A | 67.98% | 95.20% |
+| Exact optimal probability | N/A | 13.00% | 34.10% |
+| Sampled feasible fraction | N/A | 69.29% | 94.46% |
+| Sampled optimal fraction | N/A | 13.21% | 32.32% |
 
-## Files
+Classical enumeration has no measurement distribution; its returned solution energy is -18. Both QAOA samples use 4,096 shots, four optimizer starts, fixed seeds and penalty 25. The p=1 modes have cut 6; the p=2 modes are the six optima. These are best-found local optimization results, not globally certified angles. Uniform random sampling would also almost certainly find an optimum in 4,096 draws on this instance; per-shot probabilities provide important context.
 
-- `src/classical.py`: fixed data, explained edge construction, enumeration, figures and exports.
-- `tests/test_classical.py`, `tests/test_qubo.py`, `tests/test_qaoa.py`, and `tests/test_comparison.py`: 22 tests covering classical scores, QUBO/Ising equivalence, bit ordering, offsets and penalty behavior.
-- `src/qubo.py`: direct QUBO energy, upper-triangular matrix, Qiskit Hamiltonian and exhaustive validation.
-- `notebook_part_c.py`: derivations and executable Part C teaching cells.
-- `results/`: all 64 assignments, dataset, edge reasons, computed summary, figures, and validation log.
-- `environment.yml`, `requirements.txt`, `requirements-lock.txt`: environment setup.
-- `report.md`, `presentation_outline.md`: clearly marked work-in-progress drafts.
+At penalty 25, all 64 direct QUBO, matrix and Qiskit Hamiltonian energies agree (observed maximum error zero). QUBO constant: 225; Ising identity offset: 25.5. The generic sufficient penalty bound is lambda > 24. This specific symmetric graph already has feasible ground states at zero penalty; ranking every feasible state below every infeasible one requires lambda > 10. The notebook explains why these statements differ.
 
-## Limits and reference
+## Implementation and outputs
 
-Corridor/team weights are fictional teaching preferences, not real airport separation regulations. This model omits within-window timing, delays and operational constraints. Experiments use noiseless local statevectors; no hardware run or quantum advantage is claimed.
+- `src/classical.py`: dataset, explained edges, exact enumeration and figures.
+- `src/qubo.py`: direct energy, upper-triangular QUBO matrix, Ising operator and exhaustive checks.
+- `src/qaoa.py`: Hadamard/RZZ/RX circuits, COBYLA, exact expectations and finite-shot sampling.
+- `src/qaoa_plots.py`, `src/comparison.py`: plots and audited comparison exports.
+- `tests/`: 22 tests, including independent matrix evolution, bit ordering, sampling reproducibility and stale-result detection.
+- `results/`: all assignments, edge reasons, energies, probabilities/counts, angles, restart status, convergence histories, timings and six PNGs covering all five required figure types.
+- `build_notebook.py`, `notebook_part_*.py`: reproducible notebook source.
+- `scripts/build_report.py`: renders `report.md` to the five-page PDF.
 
-[NordIQuEst tutorial](https://nordiquest.net/application-library/training-material/qas2024/notebooks/flight_scheduling_optimization_qaoa.html) provides learning context for tail assignment via Exact Cover; our model is balanced weighted Max-Cut.
+All bitstrings in the report are in flight order x0,...,x5; Qiskit display strings are reversed. Times are measured per run and vary. Optimizer wall time includes its simulation sub-times; do not add overlapping components again. Fixed-seed numerical results reproduce in the tested environment, but optimizer paths can vary across platforms or dependency versions.
 
-## AI assistance
+## Rebuild the PDF (optional)
 
-OpenAI Codex assisted with code generation, testing, mathematical explanations, and draft documentation. The student should review and understand these materials before submission.
+The ready-made PDF requires no extra installation to read. To regenerate it:
 
-## Part C results
+```bash
+python -m pip install -r requirements-report.txt
+python scripts/build_report.py
+```
 
-At penalty 25, the QUBO constant is 225 and the Ising identity offset is 25.5. Direct QUBO, matrix QUBO and Qiskit Hamiltonian energies agree on all 64 assignments with maximum observed absolute error 0. The full ground energy is -18 with the same six feasible optimal assignments as the classical baseline.
+This builds from `report.md` and the current figure files, with equations rendered by Matplotlib. It enforces a five-page output. Changing narrative results requires updating the report source to match the regenerated experiments; use `python scripts/verify_submission.py` to check the recorded numerical claims. Temporary equation images and page previews go in ignored `tmp/`.
 
-`results/energy_validation.csv` records every comparison; `qubo_matrix.csv` stores upper-triangular Q; `qubo_summary.json` records offsets and Pauli coefficients; `penalty_sweep.csv` records the tested penalties.
+## Limits and AI assistance
 
-This symmetric graph already has feasible ground states at zero penalty. The stronger property that every feasible assignment beats every infeasible one requires lambda > 10 for this instance. Lambda > 24 is a conservative graph-independent sufficient bound based on total weight. We retain 25 for the initial encoding; it is not claimed to be best for QAOA optimization. A separate star-graph test demonstrates an instance that needs a positive penalty.
+Conflict weights are fictional teaching preferences, not real airport separation regulations. The model omits exact times, delays and within-window sequencing. No noise model, hardware run or quantum advantage is claimed. The [NordIQuEst tutorial](https://nordiquest.net/application-library/training-material/qas2024/notebooks/flight_scheduling_optimization_qaoa.html) provides learning context for tail assignment via Exact Cover; this project instead uses balanced weighted Max-Cut.
 
-## Part D: noiseless QAOA
-
-`src/qaoa.py` builds Hadamard, RZZ cost, and RX mixer layers. COBYLA minimizes exact expected energy with penalty 25. Four starts and at most 500 evaluations per start are used at each depth; scaled gamma parameters improve numerical conditioning. Exact probabilities and 4,096-shot measurement frequencies are recorded separately. Seeds, angles, optimizer status for every start, package versions and separated timings are in `results/qaoa_p*_summary.json`. All 64 probabilities and counts are in the corresponding CSVs. The notebook reruns both experiments and generates figures through `src/qaoa_plots.py`.
-
-| Metric | p=1 | p=2 |
-|---|---:|---:|
-| Expected energy | -3.429724 | -12.867429 |
-| Best feasible sampled cut | 18 | 18 |
-| Exact feasible probability | 67.98% | 95.20% |
-| Exact optimal probability | 13.00% | 34.10% |
-| Sampled feasible fraction | 69.29% | 94.46% |
-| Sampled optimal fraction | 13.21% | 32.32% |
-
-The most-probable p=1 assignments have cut 6, although optimal cut-18 schedules were also sampled. The p=2 modes are the six optimal assignments. Neither expected energy reaches the ground energy -18. These are best-found local optimization results, not certified optimal parameters. Fixed-seed results reproduce in the recorded environment; times and possibly optimizer paths can change across machines and library versions.
-
-Remaining: format the 3–5 page report, finish the presentation material, and perform final clean-environment submission checks.
-
-## Parts E and F: comparison and figure set
-
-`src/comparison.py` audits all saved outcome rows against the model and recomputes the metrics before producing `results/classical_qaoa_comparison.csv`, `.json`, `.png` and `results/comparison.md`. Stale metrics cause validation failure. The notebook's final section runs this comparison after fresh QAOA experiments. Blank CSV fields / JSON null mean not applicable, not zero.
-
-Classical enumeration has no measurement fraction or optimized expected energy: it deterministically returns an optimum with energy -18. All methods found cut 18, but the best-of-4,096 statistic alone is weak on this six-bit instance. Even uniform random sampling would almost certainly observe an optimum in that many shots. Exact per-shot optimal probabilities (13.00% and 34.10%, versus uniform 9.375%) provide additional context. No quantum speedup is claimed.
-
-All five required visualization types are linked from the notebook: weighted graph, exact optimal allocation, measurement histograms, classical/QAOA comparison and convergence. QAOA timing components are recorded separately; optimizer wall time already includes the simulation sub-times. Runtime numbers are descriptive single-run local timings with different scopes, not hardware benchmarks.
+OpenAI Codex assisted with code, mathematical explanations, testing, experiment execution, figures and report/presentation writing. The student should read and understand the submitted work and retain an accurate disclosure.

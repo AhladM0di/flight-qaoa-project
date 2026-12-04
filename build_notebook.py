@@ -119,6 +119,13 @@ nb.cells[0].source = nb.cells[0].source.replace('Parts A–C: classical baseline
 from notebook_part_ef import cells as part_ef_cells
 nb.cells.extend(part_ef_cells())
 nb.cells[0].source = nb.cells[0].source.replace('Parts A–D: classical baseline, energy encoding, and noiseless QAOA', 'Parts A–F: verified model, noiseless QAOA, and classical comparison')
+nb.cells.append(md('''## Final submission and AI-use disclosure
+The completed five-page report is `output/pdf/flight_scheduling_report.pdf`; its editable source is `report.md`. `presentation_outline.md` contains a six-minute explanation and rehearsal questions. `README.md` gives locked Conda setup and execution commands; `SUBMISSION.md` maps the deliverables to the grading rubric.
+
+The project was reproduced in a separate Python 3.11 Conda environment, including all experiments, 22 tests and top-to-bottom notebook execution. Timing varies between runs. Numerical results and fixed-seed counts were reconciled. `results/final_verification.json` records the clean-environment check.
+
+OpenAI Codex assisted with code, derivations, automated testing, experiment execution, figures and report/presentation writing. The results come from the supplied code and recorded noiseless simulations. The student should understand the submitted material and retain this disclosure. No hardware run, noise experiment or quantum speedup is claimed.
+'''))
 nb.metadata = {'kernelspec': {'display_name': 'Python (aeroq-flight-qaoa)', 'language': 'python', 'name': 'aeroq-flight-qaoa'}, 'language_info': {'name': 'python', 'version': '3.11'}}
 nbf.validate(nb)
 nbf.write(nb, Path(__file__).parent/'flight_scheduling_qaoa.ipynb')

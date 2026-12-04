@@ -89,7 +89,7 @@ print('Saved QUBO matrix, all 64 energy comparisons, penalty sweep, and Pauli co
 md('''### 6. Reproducible checks and next stage
 The test suite covers both the classical baseline and this encoding. All calculations in Part C are deterministic; its energy checks do not require QAOA optimization.
 
-Continue to Part D below to build cost and X-mixer layers and optimize noiseless expected energy. The report will ultimately be 3–5 pages with labelled figures and AI assistance disclosed.'''),
+Continue to Part D below to build cost and X-mixer layers and optimize noiseless expected energy. The final report is five pages, with labelled figures and AI assistance disclosed.'''),
 code(r'''suite = unittest.defaultTestLoader.discover('tests')
 checks = unittest.TextTestRunner(verbosity=2).run(suite)
 assert checks.wasSuccessful()''')]

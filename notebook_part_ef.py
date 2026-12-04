@@ -61,7 +61,7 @@ md('''All five requested visualization types are now available:
 4. **Classical/QAOA objective comparison:** `results/classical_qaoa_comparison.png` (Part F).
 5. **Optimization convergence:** `results/qaoa_convergence.png` (Part D; four starts shown separately).
 
-These are synthetic-instance results, not airport operational evidence. The final 3–5 page report should select readable figures, label them, and retain the caveats alongside the results. The code stages A–F are complete; final report layout, clean-environment verification, and submission review remain.'''),
+These are synthetic-instance results, not airport operational evidence. The final five-page report selects readable figures, labels them, and retains the caveats alongside the results. The code stages A–F, report and presentation outline are complete. A separate clean Conda environment reproduced the experiments, passed all 22 tests and executed the full notebook. See `results/final_verification.json` and `SUBMISSION.md` for the final record and handoff.'''),
 code(r'''assert comparison_rows[0]['best_feasible_cut']==18
 assert comparison_rows[0]['sampled_feasible_fraction'] is None
 suite=unittest.defaultTestLoader.discover('tests')

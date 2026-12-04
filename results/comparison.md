@@ -11,7 +11,7 @@
 | Sampled optimal fraction | N/A | 0.13208 | 0.323242 |
 | Optimized expected energy | N/A | -3.42972 | -12.8674 |
 | Returned solution energy (classical) | -18 | N/A | N/A |
-| Execution time (seconds; scopes differ) | 8.725e-05 | 1.00558 | 1.87721 |
+| Execution time (seconds; scopes differ) | 8.7083e-05 | 0.945281 | 1.7804 |
 | Objective evaluations / enumerated assignments | 64 | 1136 | 1572 |
 
 N/A means not applicable: enumeration does not draw measurement samples or optimize a state distribution. It deterministically returns an optimum with energy -18; this is not an optimized expected energy. The 20/64 feasible enumeration candidates are not a sampled success fraction. QAOA best-cut values depend on the stated shot count; ratio 1 does not mean every shot is optimal.
