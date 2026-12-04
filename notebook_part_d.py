@@ -98,7 +98,7 @@ md('''Optimizer wall time includes circuit construction, statevector simulation,
 ### 5. Verification and remaining work
 The tests check normalization, uniform probabilities before mixing, dense-matrix agreement, the identity extra layer, fixed-seed sampling, and handling of samples with no feasible outcome. The earlier 64-state energy checks remain in the suite.
 
-Next: consolidate the exact classical versus QAOA comparison, finalize report figures, and complete the 3–5 page report and submission checks. AI assistance must be disclosed.
+Continue to Parts E and F below for the consolidated classical comparison and figure inventory. Final report layout and submission checks remain. AI assistance must be disclosed.
 
 References: [IBM QuantumCircuit](https://quantum.cloud.ibm.com/docs/en/api/qiskit/2.3/qiskit.circuit.QuantumCircuit), [IBM Statevector](https://quantum.cloud.ibm.com/docs/en/api/qiskit/2.3/qiskit.quantum_info.Statevector), [SciPy COBYLA](https://docs.scipy.org/doc/scipy/reference/optimize.minimize-cobyla.html).'''),
 code(r'''suite=unittest.defaultTestLoader.discover('tests')

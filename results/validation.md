@@ -53,3 +53,20 @@ Notebook source before this update matched the prior committed source; only exec
 - Probability figures and convergence figure inspected visually; histogram y limits adjusted to keep legends above the plotted outcomes. Full notebook UI rendering remains uninspected; saved outputs and execution are checked programmatically.
 - Every optimizer restart is retained with termination status, including evaluation-budget limits. Both selected runs terminate successfully, which is not a proof of optimality.
 - No additional dependencies, noise models, or hardware access. Comparison consolidation, final report pagination and clean-environment checks remain.
+
+
+# Parts E and F validation — December 3, 2026
+
+Commands executed in aeroq-flight-qaoa:
+
+- `MPLBACKEND=Agg python -m src.comparison`: audited outcomes and generated CSV, JSON, Markdown comparison and figure.
+- `python -m unittest discover -s tests -v`: all 22 tests passed, including stale-summary rejection and saved-record reconciliation.
+- `python build_notebook.py`
+- `python -m nbconvert --execute --to notebook --inplace flight_scheduling_qaoa.ipynb`: passed with fresh classical, QAOA and comparison results.
+- Notebook format validation passed; all 19 code cells executed without error outputs.
+
+Recomputed comparison rows exactly match the exported JSON. QAOA counts, probabilities, energies, score/feasibility labels and evaluation counts reconcile with their summaries. The comparison figure was visually inspected: zero-based axes, legible labels, the sample-size caveat, and random reference are present. All five requested figure types exist (two depth-specific histograms). Full notebook UI rendering is still not visually inspected.
+
+Classical sample fractions and optimized expected energy are explicitly N/A. Its selected solution energy is -18. Timing scopes and overlapping optimizer component times are documented. Uniform sampling's near-certain best-of-4096 success is explained to prevent overinterpreting best-sample scores.
+
+An initial unclosed-file ResourceWarning in the comparison reader was fixed with a context manager, then tests and notebook execution were repeated successfully. No dependencies added. Final report pagination and clean-environment submission checks remain.

@@ -1,4 +1,4 @@
-# Flight departure scheduling optimization — Parts A–D draft
+# Flight departure scheduling optimization — Parts A–F draft
 
 ## 1. Abstract
 A synthetic six-flight problem is modeled as balanced weighted Max-Cut. Exhaustive enumeration examines 64 assignments, of which 20 meet equal window capacities. The optimal cut is 18 out of total conflict weight 24. This draft also derives and validates the QUBO and Ising encoding; Noiseless QAOA experiments at p=1 and p=2 sample optimal schedules, with optimal probabilities of approximately 13.00% and 34.10%, respectively.
@@ -34,7 +34,7 @@ The implementation enumerates all 2^6 assignments and filters on capacity. A sep
 ## 8. Experimental results
 There are 9 edges, 64 assignments, 20 feasible assignments, and six optimal labeled assignments. The lexicographically first optimum is 001110 in flight order: window 0 contains AQ101, AQ102, AQ106; window 1 contains AQ103, AQ104, AQ105. Cut weight is 18 and residual conflict is 6. Complementary optima describe the same partition with swapped window labels. All scores and figures are computed by the notebook; runtime for enumeration/selection is saved in results/classical_summary.json and depends on the machine and run. It excludes plotting and imports.
 
-The direct objective, matrix expression, and Qiskit statevector expectations agree on all 64 assignments at penalty 25 with observed maximum absolute error 0 (test tolerance 1e-10). Tests also cover additional penalties, an asymmetric instance to detect qubit-ordering errors, and the full diagonal matrix. All 20 tests pass, including circuit agreement with independent dense-matrix evolution at both depths, fixed-seed measurement sampling and no-feasible-sample handling.
+The direct objective, matrix expression, and Qiskit statevector expectations agree on all 64 assignments at penalty 25 with observed maximum absolute error 0 (test tolerance 1e-10). Tests also cover additional penalties, an asymmetric instance to detect qubit-ordering errors, and the full diagonal matrix. All 22 tests pass, including circuit agreement with independent dense-matrix evolution at both depths, fixed-seed measurement sampling and no-feasible-sample handling.
 
 
 ### Noiseless QAOA results
@@ -58,11 +58,23 @@ Figure drafts: `results/qaoa_p1_probabilities.png` and `results/qaoa_p2_probabil
 
 Timings are saved with each experiment. Optimizer wall time includes circuit building, statevector simulation, expectation evaluation and optimizer bookkeeping; these sub-times overlap with the total and must not be added again. Final-state construction and sampling are timed separately. Imports, plots and export are excluded. No quantum speedup is inferred.
 
+### Consolidated classical comparison
+
+The audited table in `results/comparison.md` compares exact enumeration, QAOA p=1 and p=2 on best feasible cut, approximation ratio, feasibility, optimal-solution probability, expected energy and execution time. All three return or sample cut 18, giving best-solution ratio 1. Exact enumeration returns energy -18; it has no optimized expected energy or measurement fraction, so those entries are N/A. The comparison checks every saved outcome against the model before generating the table.
+
+![Best feasible cut and optimal-solution frequency](results/classical_qaoa_comparison.png)
+
+*Figure 1 (draft numbering). Left: exact optimum and best feasible cut among 4,096 shots at each QAOA depth. Right: exact optimal probabilities and observed optimal fractions, with the theoretical uniform-random reference of 9.375%. Equal best scores do not imply equal output distributions.*
+
+Uniform draws have optimal probability 6/64, so the probability of at least one optimum in 4,096 independent draws is $1-(58/64)^{4096}$, effectively one. Thus merely sampling an optimum does not establish an advantage over random search on this instance. The higher per-shot optimal probabilities are informative but do not account for training cost or establish computational advantage.
+
+The five required figure types are present in `results/`: graph, allocation, probability histograms, comparison and convergence. The notebook places each beside its computation; final report selection and numbering remain part of layout preparation.
+
 ## 9. Limitations
 The instance is tiny, synthetic, and deliberately interpretable. It omits real separation constraints, delays and time sequencing. Exact enumeration scales exponentially. The simulations establish neither hardware performance nor quantum speedup. The large conservative penalty may affect optimization; no penalty-performance tuning study was performed.
 
 ## 10. Conclusion
-The verified encoding and noiseless circuits provide a reproducible small QAOA demonstration. Both depths sample exact optima, while their success probabilities differ. Final comparison presentation, report figure placement, 3–5 page formatting, and clean-environment submission checks remain.
+The verified encoding and noiseless circuits provide a reproducible small QAOA demonstration. Both depths sample exact optima, while their success probabilities differ. The consolidated comparison and all five required figure types are complete. Final report figure placement, 3–5 page formatting, and clean-environment submission checks remain.
 
 ## 11. References
 [NordIQuEst, Solving Flight Scheduling Optimization using QAOA](https://nordiquest.net/application-library/training-material/qas2024/notebooks/flight_scheduling_optimization_qaoa.html). Consulted December 2, 2026. This reference concerns tail assignment and Exact Cover, whereas this project uses balanced weighted Max-Cut.

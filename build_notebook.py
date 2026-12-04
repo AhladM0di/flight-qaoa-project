@@ -116,6 +116,9 @@ nb.cells[0].source = nb.cells[0].source.replace('## Stage 1: dataset and exact c
 from notebook_part_d import cells as part_d_cells
 nb.cells.extend(part_d_cells())
 nb.cells[0].source = nb.cells[0].source.replace('Parts A–C: classical baseline, QUBO, and Ising encoding', 'Parts A–D: classical baseline, energy encoding, and noiseless QAOA').replace('No QAOA experiment has been performed yet.', 'Part D runs noiseless QAOA at p=1 and p=2 with fixed seeds.')
+from notebook_part_ef import cells as part_ef_cells
+nb.cells.extend(part_ef_cells())
+nb.cells[0].source = nb.cells[0].source.replace('Parts A–D: classical baseline, energy encoding, and noiseless QAOA', 'Parts A–F: verified model, noiseless QAOA, and classical comparison')
 nb.metadata = {'kernelspec': {'display_name': 'Python (aeroq-flight-qaoa)', 'language': 'python', 'name': 'aeroq-flight-qaoa'}, 'language_info': {'name': 'python', 'version': '3.11'}}
 nbf.validate(nb)
 nbf.write(nb, Path(__file__).parent/'flight_scheduling_qaoa.ipynb')

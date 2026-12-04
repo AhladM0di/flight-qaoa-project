@@ -1,6 +1,6 @@
 # Flight departure scheduling with QAOA
 
-**Current milestone: Parts A–D complete.** The classical baseline, QUBO/Ising encoding, and noiseless QAOA at depths 1 and 2 are implemented and validated.
+**Current milestone: Parts A–F complete.** The model, noiseless QAOA, consolidated comparison and all five requested figure types are implemented. Final report formatting and submission checks remain.
 
 Main artifact: `flight_scheduling_qaoa.ipynb` (executed teaching notebook).
 
@@ -33,6 +33,7 @@ MPLBACKEND=Agg python -m src.classical
 python -m src.qubo
 python -m src.qaoa --depth 1
 python -m src.qaoa --depth 2
+MPLBACKEND=Agg python -m src.comparison
 python -m nbconvert --execute --to notebook --inplace flight_scheduling_qaoa.ipynb
 ```
 
@@ -52,7 +53,7 @@ All bitstrings use flight order x0,...,x5, not Qiskit's displayed high-to-low qu
 ## Files
 
 - `src/classical.py`: fixed data, explained edge construction, enumeration, figures and exports.
-- `tests/test_classical.py`, `tests/test_qubo.py`, and `tests/test_qaoa.py`: 20 tests covering classical scores, QUBO/Ising equivalence, bit ordering, offsets and penalty behavior.
+- `tests/test_classical.py`, `tests/test_qubo.py`, `tests/test_qaoa.py`, and `tests/test_comparison.py`: 22 tests covering classical scores, QUBO/Ising equivalence, bit ordering, offsets and penalty behavior.
 - `src/qubo.py`: direct QUBO energy, upper-triangular matrix, Qiskit Hamiltonian and exhaustive validation.
 - `notebook_part_c.py`: derivations and executable Part C teaching cells.
 - `results/`: all 64 assignments, dataset, edge reasons, computed summary, figures, and validation log.
@@ -92,4 +93,12 @@ This symmetric graph already has feasible ground states at zero penalty. The str
 
 The most-probable p=1 assignments have cut 6, although optimal cut-18 schedules were also sampled. The p=2 modes are the six optimal assignments. Neither expected energy reaches the ground energy -18. These are best-found local optimization results, not certified optimal parameters. Fixed-seed results reproduce in the recorded environment; times and possibly optimizer paths can change across machines and library versions.
 
-Remaining: consolidate the classical/QAOA comparison and final figures, format the 3–5 page report, and perform final clean-environment submission checks.
+Remaining: format the 3–5 page report, finish the presentation material, and perform final clean-environment submission checks.
+
+## Parts E and F: comparison and figure set
+
+`src/comparison.py` audits all saved outcome rows against the model and recomputes the metrics before producing `results/classical_qaoa_comparison.csv`, `.json`, `.png` and `results/comparison.md`. Stale metrics cause validation failure. The notebook's final section runs this comparison after fresh QAOA experiments. Blank CSV fields / JSON null mean not applicable, not zero.
+
+Classical enumeration has no measurement fraction or optimized expected energy: it deterministically returns an optimum with energy -18. All methods found cut 18, but the best-of-4,096 statistic alone is weak on this six-bit instance. Even uniform random sampling would almost certainly observe an optimum in that many shots. Exact per-shot optimal probabilities (13.00% and 34.10%, versus uniform 9.375%) provide additional context. No quantum speedup is claimed.
+
+All five required visualization types are linked from the notebook: weighted graph, exact optimal allocation, measurement histograms, classical/QAOA comparison and convergence. QAOA timing components are recorded separately; optimizer wall time already includes the simulation sub-times. Runtime numbers are descriptive single-run local timings with different scopes, not hardware benchmarks.
